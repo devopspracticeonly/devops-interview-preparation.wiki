@@ -1,0 +1,175 @@
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><p>Absolutely. Below is a <strong>clean, interview-ready version</strong> of the second interview. I have removed the conversational filler, corrected technically inaccurate answers, and strengthened the answers so they sound like someone with <strong>~5 years of DevOps experience</strong>.</p><h1>DevOps Interview Questions &amp; Answers — Clean Format</h1><h2>1. Tell me about yourself.</h2><p><strong>Answer:</strong></p><p>I have around 5 years of experience in DevOps and Cloud technologies. I started my career as a System Administrator, working primarily with Linux and on-premises infrastructure, and gradually moved into AWS Cloud and DevOps.</p><p>I have hands-on experience with <strong>AWS, Azure, Docker, Kubernetes, Terraform, Jenkins, GitHub, Maven, SonarQube, and CI/CD pipelines</strong>.</p><p>In AWS, I have worked with services such as <strong>EC2, S3, VPC, IAM, RDS, Route 53, CloudWatch, Load Balancers, and Auto Scaling</strong>. I have also worked with Kubernetes, including deployments, services, ingress, namespaces, secrets, ConfigMaps, RBAC, troubleshooting, and scaling.</p><p>Currently, I work on infrastructure management, CI/CD pipelines, deployment automation, Kubernetes troubleshooting, and production support. I have also worked across multiple environments such as <strong>Dev, QA, Staging, and Production</strong>, following Agile methodologies and sprint-based delivery.</p><hr><h1>AWS Interview Questions</h1><h2>2. What AWS services have you worked with?</h2><p><strong>Answer:</strong></p><p>I have primarily worked with:</p><ul><li><p><strong>Compute:</strong> EC2, Lambda</p></li><li><p><strong>Storage:</strong> S3, EBS</p></li><li><p><strong>Networking:</strong> VPC, Subnets, Route Tables, Internet Gateway, NAT Gateway, VPC Endpoints</p></li><li><p><strong>Security:</strong> IAM, Security Groups</p></li><li><p><strong>Database:</strong> RDS</p></li><li><p><strong>DNS:</strong> Route 53</p></li><li><p><strong>Load Balancing:</strong> ALB/NLB</p></li><li><p><strong>Monitoring:</strong> CloudWatch</p></li><li><p><strong>Automation/IaC:</strong> Terraform</p></li><li><p><strong>Containers:</strong> EKS, ECS/Docker</p></li></ul><p>My primary experience is around infrastructure provisioning, deployment, monitoring, and troubleshooting.</p><hr><h2>3. How do you establish cross-account access between two S3 buckets?</h2><p><strong>Answer:</strong></p><p>For cross-account S3 access, I would configure <strong>IAM policies and S3 bucket policies</strong>.</p><p>For example:</p><ul><li><p>Account A contains the application.</p></li><li><p>Account B contains the S3 bucket.</p></li><li><p>The IAM role used by the application in Account A needs permission to access the bucket in Account B.</p></li><li><p>The S3 bucket policy in Account B must also allow the required principal from Account A.</p></li><li><p>Access should be restricted to the required actions such as <code inline="">s3:GetObject</code>, <code inline="">s3:PutObject</code>, etc.</p></li></ul><p>For example, instead of granting full S3 access, I would provide only the required bucket/object permissions.</p><hr><h2>4. What is the difference between CloudWatch Alarms and CloudWatch Events/EventBridge?</h2><p><strong>Answer:</strong></p><p><strong>CloudWatch Alarm</strong> is primarily used for monitoring metrics and triggering actions when a metric crosses a configured threshold.</p><p>For example:</p><blockquote><p>If EC2 CPU utilization remains above 80% for 5 minutes, trigger an alarm and send an SNS notification.</p></blockquote><p><strong>CloudWatch Events</strong>, now largely represented by <strong>Amazon EventBridge</strong>, is event-driven.</p><p>For example:</p><blockquote><p>When an EC2 instance changes state to <code inline="">stopped</code>, trigger a Lambda function.</p></blockquote><p>So:</p><ul><li><p><strong>CloudWatch Alarm → Metric/threshold based</strong></p></li><li><p><strong>EventBridge → Event/rule based</strong></p></li></ul><hr><h2>5. How can an EC2 instance access S3 without using the Internet Gateway or NAT Gateway?</h2><p><strong>Answer:</strong></p><p>I would use an <strong>S3 VPC Endpoint</strong>.</p><p>For S3, the preferred option is generally an <strong>S3 Gateway VPC Endpoint</strong>.</p><p>The setup would be:</p><ol><li><p>Create an S3 VPC Endpoint.</p></li><li><p>Associate it with the required VPC route tables.</p></li><li><p>Configure the appropriate endpoint policy.</p></li><li><p>Attach an IAM role to the EC2 instance with required S3 permissions.</p></li></ol><p>The traffic can then reach S3 through the AWS private network rather than requiring an Internet Gateway or NAT Gateway.</p><hr><h1>EC2 &amp; Auto Scaling</h1><h2>6. Your EC2 application becomes very slow during peak hours. How would you handle it?</h2><p><strong>Answer:</strong></p><p>First, I would identify the bottleneck rather than immediately increasing the instance size.</p><p>I would check:</p><ul><li><p>CPU utilization</p></li><li><p>Memory utilization</p></li><li><p>Disk utilization</p></li><li><p>Network utilization</p></li><li><p>Application response time</p></li><li><p>Number of requests</p></li><li><p>Application and system logs</p></li></ul><p>If the workload is variable, I would use:</p><p><strong>Application Load Balancer + Auto Scaling Group</strong></p><p>The Auto Scaling Group can automatically increase or decrease the number of EC2 instances based on metrics such as:</p><ul><li><p>CPU utilization</p></li><li><p>Request count</p></li><li><p>Custom CloudWatch metrics</p></li></ul><p>For example:</p><blockquote><p>Minimum = 2<br>Desired = 2<br>Maximum = 10</p></blockquote><p>If traffic increases, ASG can launch additional instances. When traffic decreases, it can terminate unnecessary instances.</p><p>This provides both <strong>availability and cost optimization</strong>.</p><hr><h2>7. What types of Auto Scaling policies are available?</h2><p><strong>Answer:</strong></p><p>Common Auto Scaling policies include:</p><h3>1. Target Tracking</h3><p>Maintain a metric around a target value.</p><p>Example:</p><blockquote><p>Maintain average CPU utilization around 60%.</p></blockquote><h3>2. Step Scaling</h3><p>Scale based on different ranges.</p><p>Example:</p><ul><li><p>CPU 60–70% → add 1 instance</p></li><li><p>CPU 70–80% → add 2 instances</p></li><li><p>CPU &gt;80% → add 3 instances</p></li></ul><h3>3. Simple Scaling</h3><p>Scale based on a CloudWatch alarm with a cooldown period.</p><h3>4. Scheduled Scaling</h3><p>Scale at a predetermined time.</p><p>For example, if traffic always increases between 9 AM and 6 PM, we can schedule scaling accordingly.</p><hr><h2>8. What is a cooldown period in Auto Scaling?</h2><p><strong>Answer:</strong></p><p>A cooldown period is a period during which Auto Scaling waits after a scaling activity before performing another scaling action.</p><p>The purpose is to allow the newly launched or terminated instances to stabilize and prevent unnecessary repeated scaling.</p><p>For example, if an instance is launched because CPU crossed 80%, we don't want Auto Scaling to immediately launch several more instances before seeing whether the first scaling action resolved the problem.</p><p><strong>Important:</strong> A cooldown period does not simply mean "wait 15 minutes before scaling." The exact behavior depends on the scaling policy and configuration.</p><hr><h2>9. Can you change the private IP address of a running EC2 instance?</h2><p><strong>Answer:</strong></p><p>You generally cannot arbitrarily change the <strong>primary private IPv4 address</strong> of an existing EC2 instance while it is running.</p><p>However, you can:</p><ul><li><p>Assign secondary private IP addresses to the network interface.</p></li><li><p>Change network interface configuration under appropriate circumstances.</p></li><li><p>Stop/reconfigure an instance where AWS permits the required change.</p></li></ul><p>Also, the private IP address of an EC2 instance in a subnet is assigned from the subnet's CIDR range.</p><hr><h2>10. How do you assign a permanent public IP to an EC2 instance?</h2><p><strong>Answer:</strong></p><p>We use an <strong>Elastic IP address</strong>.</p><p>An Elastic IP is a static public IPv4 address that can be associated with an EC2 instance or network interface.</p><p>This allows the public IP to remain consistent even if the instance is stopped and started.</p><p>For highly available architectures, however, I would generally prefer putting instances behind a <strong>Load Balancer</strong> rather than relying directly on an Elastic IP.</p><hr><h1>AWS Load Balancing</h1><h2>11. How would you route different URL paths to different applications?</h2><p><strong>Answer:</strong></p><p>I would use an <strong>Application Load Balancer (ALB)</strong> with path-based routing.</p><p>For example:</p><pre><code class="language-text">example.com/profile  → Profile Service
+example.com/orders   → Order Service
+example.com/admin    → Admin Service</code></pre><p>We can configure ALB listener rules such as:</p><pre><code class="language-text">IF path = /profile/*
+THEN forward to Profile Target Group
+
+IF path = /orders/*
+THEN forward to Order Target Group</code></pre><p>This allows multiple applications/services to share the same load balancer.</p><hr><h1>AWS Secrets &amp; Kubernetes Secrets</h1><h2>12. When would you use AWS Secrets Manager versus Kubernetes Secrets?</h2><p><strong>Answer:</strong></p><p>Both can store sensitive information, but their purposes are different.</p><h3>Kubernetes Secret</h3><p>Useful for storing application secrets inside Kubernetes, such as:</p><ul><li><p>Database credentials</p></li><li><p>API keys</p></li><li><p>Tokens</p></li><li><p>TLS certificates</p></li></ul><p>However, Kubernetes Secrets are <strong>base64 encoded by default, not encrypted simply because they are Secrets</strong>. Encryption at rest should be configured using Kubernetes encryption mechanisms.</p><h3>AWS Secrets Manager</h3><p>Better when secrets need centralized management outside the cluster.</p><p>It provides capabilities such as:</p><ul><li><p>Centralized secret storage</p></li><li><p>Fine-grained IAM access</p></li><li><p>Secret rotation</p></li><li><p>Auditing through AWS services</p></li></ul><p>In production, I would often integrate Kubernetes with AWS Secrets Manager using mechanisms such as <strong>External Secrets Operator or Secrets Store CSI Driver</strong>, depending on the architecture.</p><hr><h1>Docker</h1><h2>13. Can you delete a Docker image while a container created from that image is running?</h2><p><strong>Answer:</strong></p><p>Yes, in Docker, an image can be removed while a container created from that image is running, because the running container has its own writable container layer and references the image's layers.</p><p>The running container can continue running.</p><p>However, if the container is stopped and we later want to recreate/start it depending on the situation, the image needs to be available.</p><p>So the statement <strong>"deleting the image automatically stops the running container" is incorrect.</strong></p><hr><h2>14. What is the difference between mutable and immutable Docker images?</h2><p><strong>Answer:</strong></p><p>An <strong>immutable image</strong> means that once an image version is built and published, we don't modify that image.</p><p>For example:</p><pre><code class="language-text">myapp:1.0.0
+myapp:1.0.1
+myapp:1.0.2</code></pre><p>Each version represents a specific build.</p><p>This is preferred in CI/CD because it gives us:</p><ul><li><p>Reproducible deployments</p></li><li><p>Easier rollback</p></li><li><p>Better traceability</p></li><li><p>Consistent environments</p></li></ul><p>A mutable approach would allow the same tag, such as <code inline="">latest</code>, to point to different image contents over time.</p><p>For production, immutable versioned images are generally preferred.</p><hr><h2>15. What are the Docker networking types?</h2><p><strong>Answer:</strong></p><p>Common Docker network drivers include:</p><ol><li><p><strong>Bridge</strong> – Default networking for standalone Docker containers.</p></li><li><p><strong>Host</strong> – Container shares the host's network namespace.</p></li><li><p><strong>None</strong> – No network connectivity.</p></li><li><p><strong>Overlay</strong> – Used for communication across Docker hosts, commonly with Docker Swarm.</p></li><li><p><strong>Macvlan</strong> – Gives containers their own MAC addresses and makes them appear directly connected to the physical network.</p></li></ol><p>The default Docker network for standalone containers is generally the <strong>bridge network</strong>.</p><hr><h1>Kubernetes</h1><h2>16. How would you expose an application running in EKS to the Internet?</h2><p><strong>Answer:</strong></p><p>A typical architecture would be:</p><pre><code class="language-text">Internet
+   ↓
+Route 53
+   ↓
+AWS Load Balancer
+   ↓
+Ingress Controller
+   ↓
+Kubernetes Service
+   ↓
+Pods</code></pre><p>For example:</p><ol><li><p>Deploy the application using a Deployment.</p></li><li><p>Create a Kubernetes Service.</p></li><li><p>Configure an Ingress resource.</p></li><li><p>Install/configure an Ingress Controller.</p></li><li><p>The controller provisions or uses an AWS Load Balancer.</p></li><li><p>Configure Route 53 to point the domain to the load balancer.</p></li><li><p>Configure TLS if HTTPS is required.</p></li></ol><p>For AWS environments, the <strong>AWS Load Balancer Controller</strong> can be used to integrate Kubernetes Ingress/Service resources with AWS load balancing.</p><hr><h2>17. What are the different Kubernetes Service types?</h2><p><strong>Answer:</strong></p><p>The main Kubernetes Service types are:</p><h3>ClusterIP</h3><p>Default service type.</p><p>Used for internal communication within the cluster.</p><h3>NodePort</h3><p>Exposes the service on a static port on each node.</p><h3>LoadBalancer</h3><p>Requests an external load balancer from the underlying cloud provider.</p><h3>ExternalName</h3><p>Maps a Kubernetes Service to an external DNS name.</p><p>There are also <strong>headless Services</strong>, created using:</p><pre><code class="language-yaml">clusterIP: None</code></pre><p>They are commonly used when clients need to discover individual pod IPs rather than a single virtual IP.</p><hr><h2>18. How can pods in different Kubernetes namespaces communicate?</h2><p><strong>Answer:</strong></p><p>By default, Kubernetes namespaces do <strong>not automatically isolate network traffic</strong>.</p><p>Pods can generally communicate with services in another namespace if networking and NetworkPolicies allow it.</p><p>A Service can be accessed using DNS such as:</p><pre><code class="language-text">service-name.namespace-name.svc.cluster.local</code></pre><p>For example:</p><pre><code class="language-text">backend.dev.svc.cluster.local</code></pre><p>If NetworkPolicies are configured, they must also allow the required traffic.</p><hr><h2>19. What happens if a Deployment requires 5 replicas but only 3 pods are running?</h2><p><strong>Answer:</strong></p><p>The <strong>Kubernetes Deployment controller/ReplicaSet</strong> continuously reconciles the desired state with the actual state.</p><p>If:</p><pre><code class="language-text">Desired replicas = 5
+Running replicas = 3</code></pre><p>Kubernetes will attempt to create two additional pods.</p><p>The scheduler then determines suitable nodes for those new pods based on:</p><ul><li><p>Resource requests</p></li><li><p>Node availability</p></li><li><p>Affinity/anti-affinity</p></li><li><p>Taints and tolerations</p></li><li><p>Other scheduling constraints</p></li></ul><p>The <strong>kubelet</strong> on each selected node then ensures the assigned pod is actually running.</p><hr><h2>20. What is RBAC in Kubernetes?</h2><p><strong>Answer:</strong></p><p>RBAC stands for <strong>Role-Based Access Control</strong>.</p><p>It controls what users, groups, or service accounts can do within Kubernetes.</p><p>Important objects include:</p><ul><li><p><code inline="">Role</code></p></li><li><p><code inline="">ClusterRole</code></p></li><li><p><code inline="">RoleBinding</code></p></li><li><p><code inline="">ClusterRoleBinding</code></p></li></ul><p>For example, we can allow a developer to:</p><pre><code class="language-text">get pods
+list pods
+describe pods</code></pre><p>without giving them permission to:</p><pre><code class="language-text">delete deployments
+create namespaces
+modify secrets</code></pre><p>This follows the principle of <strong>least privilege</strong>.</p><hr><h2>21. Why should Kubernetes Secrets be used instead of ConfigMaps for sensitive information?</h2><p><strong>Answer:</strong></p><p>ConfigMaps are intended for <strong>non-sensitive configuration</strong>.</p><p>Examples:</p><pre><code class="language-text">APP_ENV=production
+LOG_LEVEL=INFO
+APP_PORT=8080</code></pre><p>Secrets are intended for sensitive values such as:</p><pre><code class="language-text">DB_PASSWORD
+API_TOKEN
+PRIVATE_KEY</code></pre><p>However, Kubernetes Secrets are not automatically secure merely because they are called Secrets. By default, values are base64 encoded. For stronger security, we should configure <strong>encryption at rest, RBAC, and appropriate access controls</strong>.</p><p>For highly sensitive production credentials, an external secret-management system such as AWS Secrets Manager can also be used.</p><hr><h1>Jenkins</h1><h2>22. What is a Jenkins Multibranch Pipeline?</h2><p><strong>Answer:</strong></p><p>A Multibranch Pipeline automatically discovers branches containing a Jenkinsfile and creates separate pipeline jobs for those branches.</p><p>For example:</p><pre><code class="language-text">main
+develop
+feature/login
+feature/payment
+release/v1</code></pre><p>Jenkins can automatically detect these branches and execute the corresponding Jenkinsfile.</p><p>This is especially useful for Git-based development workflows.</p><hr><h2>23. How do you store credentials in Jenkins?</h2><p><strong>Answer:</strong></p><p>I would not hardcode credentials inside the Jenkinsfile.</p><p>Instead, I would store them in:</p><p><strong>Jenkins → Manage Jenkins → Credentials</strong></p><p>We can store:</p><ul><li><p>Username/password</p></li><li><p>SSH keys</p></li><li><p>API tokens</p></li><li><p>Secret text</p></li><li><p>Certificates</p></li></ul><p>Then reference them using Jenkins credential bindings.</p><p>For example:</p><pre><code class="language-groovy">withCredentials([
+    string(credentialsId: 'api-token', variable: 'API_TOKEN')
+]) {
+    sh 'some-command'
+}</code></pre><p>This keeps credentials outside the source code.</p><hr><h2>24. How would you conditionally deploy secondary infrastructure using Jenkins?</h2><p><strong>Answer:</strong></p><p>I can use a Jenkins <strong>parameterized build</strong>.</p><p>For example:</p><pre><code class="language-text">DEPLOY_TARGET
+--------------
+PRIMARY
+SECONDARY</code></pre><p>The pipeline can then contain conditional stages:</p><pre><code class="language-groovy">stage('Deploy Secondary') {
+    when {
+        expression {
+            params.DEPLOY_TARGET == 'SECONDARY'
+        }
+    }
+    steps {
+        sh 'terraform apply ...'
+    }
+}</code></pre><p>This ensures that the secondary infrastructure is provisioned only when explicitly selected.</p><hr><h2>25. How do you clean up Jenkins workspace and temporary files?</h2><p><strong>Answer:</strong></p><p>I prefer Jenkins-native workspace cleanup rather than relying only on external cron jobs.</p><p>For example:</p><pre><code class="language-groovy">post {
+    always {
+        cleanWs()
+    }
+}</code></pre><p>We can also configure:</p><ul><li><p>Workspace cleanup</p></li><li><p>Build retention policies</p></li><li><p>Artifact retention</p></li><li><p>Docker image cleanup</p></li><li><p>Periodic maintenance jobs</p></li></ul><p>If Jenkins agents are ephemeral, containers or temporary agents can also be used so that the workspace is automatically discarded after the job.</p><hr><h1>Linux</h1><h2>26. What does <code inline="">chown</code> do?</h2><p><strong>Answer:</strong></p><p><code inline="">chown</code> changes the <strong>ownership</strong> of a file or directory.</p><p>Example:</p><pre><code class="language-bash">sudo chown user1 file.txt</code></pre><p>To change both user and group:</p><pre><code class="language-bash">sudo chown user1:developers file.txt</code></pre><p>For a directory recursively:</p><pre><code class="language-bash">sudo chown -R user1:developers /app</code></pre><hr><h2>27. How do you troubleshoot disk space issues on Linux?</h2><p><strong>Answer:</strong></p><p>First, I check filesystem utilization:</p><pre><code class="language-bash">df -h</code></pre><p>Then I identify which directories are consuming the most space:</p><pre><code class="language-bash">du -sh /*</code></pre><p>or:</p><pre><code class="language-bash">du -sh /var/*</code></pre><p>I also check:</p><pre><code class="language-bash">lsblk</code></pre><p>to understand disks, partitions, and mount points.</p><p>For large files:</p><pre><code class="language-bash">find /var -type f -size +1G</code></pre><p>I would investigate:</p><ul><li><p>Application logs</p></li><li><p>Old log files</p></li><li><p>Temporary files</p></li><li><p>Docker images/containers</p></li><li><p>Package caches</p></li><li><p>Core dumps</p></li><li><p>Deleted files still held open by processes</p></li></ul><p>For example, with Docker:</p><pre><code class="language-bash">docker system df</code></pre><p>After identifying unnecessary data, I clean it safely.</p><p><strong>Important:</strong> I would not blindly delete files or simply clear caches without understanding what is consuming the space.</p><hr><h2>28. How would you troubleshoot a Linux server with poor performance?</h2><p><strong>Answer:</strong></p><p>I would troubleshoot systematically.</p><h3>CPU</h3><pre><code class="language-bash">top
+htop
+uptime</code></pre><h3>Memory</h3><pre><code class="language-bash">free -h</code></pre><h3>Disk</h3><pre><code class="language-bash">df -h
+du -sh</code></pre><h3>Disk I/O</h3><pre><code class="language-bash">iostat</code></pre><h3>Processes</h3><pre><code class="language-bash">ps aux --sort=-%cpu
+ps aux --sort=-%mem</code></pre><h3>Network</h3><pre><code class="language-bash">ss -tulpn</code></pre><p>I would identify whether the bottleneck is:</p><pre><code class="language-text">CPU
+Memory
+Disk
+I/O
+Network
+Application</code></pre><p>Then investigate the responsible process/service and take the appropriate action.</p><hr><h1>Terraform</h1><h2>29. What is a Terraform Data Block?</h2><p><strong>Answer:</strong></p><p>A Terraform <code inline="">data</code> block is used to <strong>retrieve information about an existing resource</strong> rather than creating that resource.</p><p>For example, if a VPC already exists, Terraform can fetch its ID:</p><pre><code class="language-hcl">data "aws_vpc" "existing" {
+  filter {
+    name   = "tag:Name"
+    values = ["production-vpc"]
+  }
+}</code></pre><p>Then we can reference it:</p><pre><code class="language-hcl">data.aws_vpc.existing.id</code></pre><p>This is useful when infrastructure already exists outside the current Terraform configuration.</p><hr><h2>30. What happens if someone manually deletes a resource managed by Terraform?</h2><p><strong>Answer:</strong></p><p>Suppose Terraform state/configuration expects a VPC to exist, but someone manually deletes it.</p><p>When we run:</p><pre><code class="language-bash">terraform plan</code></pre><p>Terraform compares:</p><pre><code class="language-text">Terraform configuration
+        ↓
+Terraform state
+        ↓
+Actual infrastructure</code></pre><p>If the resource is missing, Terraform will generally detect the drift and propose recreating it.</p><p>Running:</p><pre><code class="language-bash">terraform apply</code></pre><p>will then recreate the missing resource if the configuration requires it.</p><hr><h2>31. How do you pass output from one Terraform module to another?</h2><p><strong>Answer:</strong></p><p>Suppose we have:</p><pre><code class="language-text">VPC Module
+    ↓
+outputs VPC ID
+    ↓
+EC2 Module</code></pre><p>In the VPC module:</p><pre><code class="language-hcl">output "vpc_id" {
+  value = aws_vpc.main.id
+}</code></pre><p>Then in the root module:</p><pre><code class="language-hcl">module "ec2" {
+  source = "./modules/ec2"
+
+  vpc_id = module.vpc.vpc_id
+}</code></pre><p>Terraform automatically understands the dependency because the EC2 module references the VPC module's output.</p><p>We don't normally need <code inline="">depends_on</code> when an implicit dependency already exists.</p><hr><h2>32. When should you use <code inline="">depends_on</code> in Terraform?</h2><p><strong>Answer:</strong></p><p><code inline="">depends_on</code> is used when Terraform cannot automatically determine a dependency.</p><p>For example:</p><pre><code class="language-hcl">resource "aws_instance" "app" {
+  depends_on = [
+    aws_iam_role_policy.app_policy
+  ]
+}</code></pre><p>However, I prefer <strong>implicit dependencies through resource/module references</strong> whenever possible because they make Terraform's dependency graph clearer.</p><hr><h2>33. How do you handle sensitive Terraform outputs?</h2><p><strong>Answer:</strong></p><p>We can mark an output as sensitive:</p><pre><code class="language-hcl">output "db_password" {
+  value     = var.db_password
+  sensitive = true
+}</code></pre><p>Terraform will then avoid displaying the value normally in CLI output.</p><p>However, <code inline="">sensitive = true</code> does <strong>not mean the value is removed from Terraform state</strong>. Therefore, the Terraform state itself must be properly secured.</p><hr><h1>Kubernetes Troubleshooting</h1><h2>34. A Kubernetes application returns HTTP 401 or 403. How do you troubleshoot it?</h2><p><strong>Answer:</strong></p><p>First, I would understand the difference:</p><h3>401 Unauthorized</h3><p>Usually indicates that authentication is missing or invalid.</p><p>Examples:</p><ul><li><p>Missing token</p></li><li><p>Invalid token</p></li><li><p>Expired credentials</p></li><li><p>Invalid authentication header</p></li></ul><h3>403 Forbidden</h3><p>Usually indicates that the request is authenticated but does not have sufficient permission.</p><p>Examples:</p><ul><li><p>RBAC permission issue</p></li><li><p>Application authorization issue</p></li><li><p>Ingress/WAF policy</p></li><li><p>Backend authorization failure</p></li></ul><p>I would troubleshoot layer by layer:</p><pre><code class="language-bash">kubectl get pods
+kubectl get svc
+kubectl get ingress
+kubectl describe ingress &lt;name&gt;
+kubectl logs &lt;pod&gt;
+kubectl describe pod &lt;pod&gt;</code></pre><p>Then check:</p><pre><code class="language-text">Client
+ ↓
+Ingress
+ ↓
+Service
+ ↓
+Pod
+ ↓
+Application</code></pre><p>I would also check application logs and authentication/authorization configuration.</p><hr><h2>35. How can you continuously monitor Kubernetes pod status from the command line?</h2><p><strong>Answer:</strong></p><p>I can use:</p><pre><code class="language-bash">kubectl get pods -n &lt;namespace&gt; -w</code></pre><p>The <code inline="">-w</code> option means <strong>watch</strong>, so Kubernetes continuously displays changes.</p><p>For example:</p><pre><code class="language-bash">kubectl get pods -n production -w</code></pre><p>This is useful during rolling deployments because I can observe pods moving through states such as:</p><pre><code class="language-text">Pending
+ContainerCreating
+Running
+Terminating</code></pre><hr><h1>CI/CD</h1><h2>36. What is the difference between Continuous Delivery and Continuous Deployment?</h2><p><strong>Answer:</strong></p><h3>Continuous Delivery</h3><p>The application is automatically built, tested, and prepared for release, but <strong>production deployment generally requires a manual approval or trigger</strong>.</p><pre><code class="language-text">Code
+ ↓
+Build
+ ↓
+Test
+ ↓
+Package
+ ↓
+Ready for Production
+ ↓
+Manual Approval
+ ↓
+Production</code></pre><h3>Continuous Deployment</h3><p>The process is fully automated, including production deployment after successful validation.</p><pre><code class="language-text">Code
+ ↓
+Build
+ ↓
+Test
+ ↓
+Deploy
+ ↓
+Production</code></pre><p>So the key difference is:</p><blockquote><p><strong>Continuous Delivery → Production release requires approval/manual trigger.</strong></p></blockquote><blockquote><p><strong>Continuous Deployment → Production deployment is automatically triggered.</strong></p></blockquote><hr><h1>Kubernetes Workload Isolation</h1><h2>37. You have 10 microservices and want 7 isolated from 3. How would you achieve this?</h2><p><strong>Answer:</strong></p><p>The first level of logical separation would be <strong>Kubernetes namespaces</strong>.</p><p>For example:</p><pre><code class="language-text">namespace-a
+   ├── service-1
+   ├── service-2
+   ├── service-3
+   ├── service-4
+   ├── service-5
+   ├── service-6
+   └── service-7
+
+namespace-b
+   ├── service-8
+   ├── service-9
+   └── service-10</code></pre><p>If the requirement is to actually restrict communication, namespaces alone are not enough.</p><p>I would use <strong>NetworkPolicies</strong> to explicitly allow or deny traffic between the workloads.</p><hr><h1>RDS</h1><h2>38. What experience do you have with AWS RDS?</h2><p><strong>Answer:</strong></p><p>I have worked with RDS primarily from the infrastructure and DevOps side rather than database administration.</p><p>My responsibilities include:</p><ul><li><p>Provisioning RDS using Terraform</p></li><li><p>Security group configuration</p></li><li><p>Subnet groups</p></li><li><p>Connectivity troubleshooting</p></li><li><p>Parameter configuration</p></li><li><p>Monitoring</p></li><li><p>Backup configuration</p></li><li><p>High availability considerations</p></li><li><p>Application-to-RDS connectivity</p></li></ul><p>Database-specific activities such as schema management, query optimization, and advanced DBA operations are generally handled by the database team.</p><hr><h1>Scenario-Based Questions</h1><h2>39. What are some challenging issues you have faced as a DevOps Engineer?</h2><p><strong>Answer:</strong></p><p>Some of the common challenges I have handled include Kubernetes and CI/CD troubleshooting.</p><h3>Kubernetes</h3><p>Examples:</p><ul><li><p><code inline="">ImagePullBackOff</code></p></li><li><p>Pods stuck in <code inline="">Pending</code></p></li><li><p><code inline="">CrashLoopBackOff</code></p></li><li><p>Incorrect resource requests/limits</p></li><li><p>Service connectivity problems</p></li><li><p>Ingress issues</p></li><li><p>Configuration/Secret issues</p></li><li><p>Deployment and rollout failures</p></li></ul><p>For example, for an <code inline="">ImagePullBackOff</code>, I would check:</p><pre><code class="language-bash">kubectl describe pod &lt;pod-name&gt;</code></pre><p>Then investigate:</p><ul><li><p>Image name/tag</p></li><li><p>Registry connectivity</p></li><li><p>Image pull secret</p></li><li><p>Registry authentication</p></li><li><p>Network connectivity</p></li></ul><h3>Jenkins</h3><p>Common problems include:</p><ul><li><p>Build failures</p></li><li><p>Incorrect JDK versions</p></li><li><p>Missing environment variables</p></li><li><p>Credential issues</p></li><li><p>Agent/workspace problems</p></li><li><p>Dependency failures</p></li><li><p>Docker build failures</p></li></ul><p>I troubleshoot these by checking the Jenkins console output, agent configuration, environment variables, credentials, and application/build logs.</p><hr><h1>Quick-Fire Interview Revision</h1>
+Topic | Key Answer
+-- | --
+Cross-account S3 | IAM Role + S3 Bucket Policy
+EC2 → S3 privately | S3 VPC Endpoint
+EC2 static public IP | Elastic IP
+EC2 traffic spike | ALB + ASG
+Auto Scaling | Target Tracking / Step / Scheduled
+Cooldown | Prevents rapid repeated scaling
+Path routing | ALB path-based routing
+Docker default network | Bridge
+Kubernetes external access | Ingress + Load Balancer
+Kubernetes internal service | ClusterIP
+Kubernetes isolation | Namespace + NetworkPolicy
+Kubernetes RBAC | Role-based authorization
+Sensitive K8s data | Secret, not ConfigMap
+Jenkins branches | Multibranch Pipeline
+Jenkins credentials | Jenkins Credentials Store
+Jenkins cleanup | cleanWs()
+Linux ownership | chown
+Linux disk usage | df -h, du -sh, lsblk
+Linux CPU | top, htop, ps
+Terraform existing resource | data block
+Terraform dependency | Module output/reference
+Explicit dependency | depends_on
+Terraform sensitive output | sensitive = true
+401 | Authentication problem
+403 | Authorization/permission problem
+Kubernetes live monitoring | kubectl get pods -w
+Continuous Delivery | Production release usually requires approval
+Continuous Deployment | Fully automated deployment
+S3 versioning | Helps recover deleted/overwritten objects
+Kubernetes replicas | Deployment/ReplicaSet reconciles desired state
+Pod scheduling | kube-scheduler
+Container execution | kubelet
+
+<h3>Important corrections from the original interview</h3><p>A few answers in the transcript were technically risky and should <strong>not</strong> be repeated in an actual interview:</p><ol><li><p><strong>Deleting a Docker image does not necessarily stop a running container.</strong></p></li><li><p><strong>Kubernetes Secrets are base64 encoded by default; base64 is not encryption.</strong></p></li><li><p><strong>Namespaces alone do not provide network isolation; use NetworkPolicies when isolation is required.</strong></p></li><li><p><strong><code inline="">depends_on</code> is not normally the preferred way to pass values between Terraform modules; module outputs create the dependency naturally.</strong></p></li><li><p><strong>An Auto Scaling cooldown is not simply "wait 15 minutes and then scale."</strong></p></li><li><p><strong>401 means authentication failure; 403 generally means authorization/permission failure.</strong></p></li><li><p><strong>CloudWatch Events/EventBridge is event-driven, while CloudWatch Alarms are primarily metric/threshold based.</strong></p></li><li><p><strong>For private EC2-to-S3 connectivity, an S3 VPC Gateway Endpoint is a key solution.</strong></p></li><li><p><strong>For Linux disk issues, don't blindly delete cache/files; identify the actual consumer first.</strong></p></li><li><p><strong>For Kubernetes pod reconciliation, the Deployment/ReplicaSet controller handles the desired replica count; the scheduler decides where new pods should run.</strong></p></li></ol><p>This version is much stronger for an actual <strong>5-year DevOps interview</strong> because the answers are concise enough to speak naturally while still demonstrating practical understanding.</p></body></html><!--EndFragment-->
+</body>
+</html>
